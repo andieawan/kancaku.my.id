@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["uid", "username"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Chat session metadata",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "type": { "type": "string", "enum": ["global", "private"] },
+        "participants": { "type": "array" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageTime": { "type": "object" }
+      },
+      "required": ["chatId", "type"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single chat message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "object" }
+      },
+      "required": ["senderId", "senderName", "text"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of all user profiles"
+    },
+    "chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Collection of chat metadata"
+    },
+    "chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Subcollection of messages inside a chat"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Koncoku",
+  "description": "A fast, real-time messaging PWA called Koncoku, built with React and Firebase (Firestore & Auth).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

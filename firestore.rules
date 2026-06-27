@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Check if user is logged in
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // User Profile Rules
+    match /users/{userId} {
+      // Anyone logged in can read profile data (required for search)
+      allow read: if isAuthenticated();
+      // Only the user themselves can write or edit their profile
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAuthenticated() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    // Chat Metadata Rules
+    match /chats/{chatId} {
+      // Allow reading metadata if part of the chat or if it is the public global chat
+      allow read: if isAuthenticated() && (
+        chatId == 'global' || 
+        request.auth.uid in resource.data.participants
+      );
+      
+      // Allow creating metadata if they are one of the participants
+      allow create: if isAuthenticated() && (
+        chatId == 'global' || 
+        request.auth.uid in request.resource.data.participants
+      );
+      
+      // Allow updating metadata (last message previews)
+      allow update: if isAuthenticated() && (
+        chatId == 'global' || 
+        request.auth.uid in resource.data.participants
+      );
+      
+      allow delete: if false;
+
+      // Chat Messages Rules
+      match /messages/{messageId} {
+        // Anyone logged in can read global messages. Private messages require being a participant
+        allow read: if isAuthenticated() && (
+          chatId == 'global' || 
+          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants
+        );
+        
+        // Anyone logged in can write their own messages to global/private chats
+        allow create: if isAuthenticated() && 
+          request.resource.data.senderId == request.auth.uid;
+          
+        allow update, delete: if false;
+      }
+    }
+  }
+}

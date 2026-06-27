@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-kc-bg: #0e1621;
+  --color-kc-sidebar: #17212b;
+  --color-kc-message-in: #182533;
+  --color-kc-message-out: #2b5278;
+  --color-kc-active: #2b5278;
+  --color-kc-border: #101921;
+  --color-kc-input: #242f3d;
+  --color-kc-muted: #708499;
+  --color-kc-avatar: #5288c1;
+}
+
+/* Custom scrollbars for KANCAKU-like clean visual feel */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
